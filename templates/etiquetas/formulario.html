@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>🏷️ {% if form.instance.pk %}Editar{% else %}Crear Nueva{% endif %} Etiqueta</h2>
+    
+    <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd; max-width: 500px;">
+        <p>Crea etiquetas como "Oferta", "Nuevo", "Fragil", etc.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 15px;">
+                <label for="id_nombre" style="display: block; font-weight: bold;">Nombre de la Etiqueta:</label>
+                {{ form.nombre }}
+            </div>
+
+            <hr>
+            
+            <button type="submit" class="btn btn-green">Guardar Etiqueta</button>
+            <a href="{% url 'lista_etiquetas' %}" class="btn">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}

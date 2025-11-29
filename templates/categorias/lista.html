@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>🗂️ Gestión de Categorías</h2>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'crear_categoria' %}" class="btn btn-green">➕ Nueva Categoría</a>
+        <a href="{% url 'index' %}" class="btn">🏠 Volver al Inicio</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in categorias %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td><strong>{{ c.nombre }}</strong></td>
+                <td>{{ c.descripcion }}</td>
+                <td>
+                    <!-- Si agregaste rutas para editar/eliminar categorías, úsalas aquí -->
+                     <button class="btn" style="background-color: #ccc; cursor: not-allowed;" title="Funcionalidad extra">Editar</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No hay categorías registradas. ¡Crea una!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

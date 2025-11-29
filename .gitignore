@@ -1,0 +1,17 @@
+# Archivos de Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entorno virtual (¡IMPORTANTE NO SUBIRLO!)
+venv/
+env/
+.env
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de configuración del editor
+.vscode/
+.idea/
+.DS_Store

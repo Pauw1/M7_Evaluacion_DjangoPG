@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Productos</title>
+    <!-- Un poco de estilo CSS básico para que no se vea feo -->
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        nav { background: #333; padding: 10px; margin-bottom: 20px; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; background: #ddd; text-decoration: none; border-radius: 4px; color: black; }
+        .btn-green { background: #28a745; color: white; }
+        .btn-red { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'index' %}">🏠 Inicio</a>
+        <a href="{% url 'lista_productos' %}">📦 Productos</a>
+        <a href="{% url 'lista_categorias' %}">🗂️ Categorías</a>
+    </nav>
+    
+    <div class="contenido">
+        {% block content %}
+        <!-- Aquí se inyectará el contenido de las otras páginas -->
+        {% endblock %}
+    </div>
+</body>
+</html>

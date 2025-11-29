@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>🏷️ Gestión de Etiquetas</h2>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'crear_etiqueta' %}" class="btn btn-green">➕ Nueva Etiqueta</a>
+        <a href="{% url 'index' %}" class="btn">🏠 Volver al Inicio</a>
+    </div>
+
+    <table style="max-width: 600px;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre de la Etiqueta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etiqueta in etiquetas %}
+            <tr>
+                <td>{{ etiqueta.id }}</td>
+                <td>
+                    <span style="background-color: #007bff; color: white; padding: 3px 8px; border-radius: 10px; font-size: 0.9em;">
+                        {{ etiqueta.nombre }}
+                    </span>
+                </td>
+                <td>
+                    <!-- Botón decorativo para mostrar que el CRUD podría expandirse -->
+                    <button class="btn" style="background-color: #ccc; cursor: not-allowed; font-size: 0.8em;">Editar</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center;">No hay etiquetas registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

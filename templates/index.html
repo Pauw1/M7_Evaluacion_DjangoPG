@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px;">
+        <h1>¡Bienvenido al Sistema de Gestión de Inventario!</h1>
+        <p style="font-size: 1.2em; color: #666;">Selecciona una opción para comenzar:</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="{% url 'lista_productos' %}" class="btn btn-green" style="padding: 15px 30px; font-size: 1.2em; margin: 10px;">
+                📦 Ver Productos
+            </a>
+            
+            <a href="{% url 'lista_categorias' %}" class="btn" style="padding: 15px 30px; font-size: 1.2em; background-color: #007bff; color: white; margin: 10px;">
+                🗂️ Ver Categorías
+            </a>
+        </div>
+
+        <hr style="margin-top: 50px;">
+        
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; display: inline-block; text-align: left;">
+            <h3>Resumen del Sistema:</h3>
+            <ul>
+                <li>Gestión completa de Productos (CRUD).</li>
+                <li>Clasificación por Categorías.</li>
+                <li>Etiquetado múltiple.</li>
+                <li>Registro de detalles técnicos.</li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

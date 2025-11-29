@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ producto.nombre }}</h1>
+    <hr>
+    
+    <div style="background: #fff; padding: 20px; border: 1px solid #ccc;">
+        <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+        <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+        <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+
+        <h3>📋 Detalles Técnicos (Relación 1 a 1)</h3>
+        
+        <!-- BLOQUE CORREGIDO: Usamos if/else para manejar ambas situaciones -->
+        {% if detalle %}
+            <ul>
+                <li><strong>Dimensiones:</strong> {{ detalle.dimensiones }}</li>
+                <li><strong>Peso:</strong> {{ detalle.peso }} kg</li>
+                <li><strong>Fecha Fabricación:</strong> {{ detalle.fecha_fabricacion }}</li>
+            </ul>
+        {% else %}
+            <!-- Si NO hay detalle, mostramos el mensaje y el botón -->
+            <p>Este producto no tiene detalles técnicos registrados.</p>
+            <a href="{% url 'crear_detalle' producto.id %}" class="btn btn-green">➕ Agregar Detalles Técnicos</a>
+        {% endif %}
+
+        <h3>🏷️ Etiquetas (Relación Muchos a Muchos)</h3>
+        {% if producto.etiquetas.all %}
+            <ul>
+                {% for tag in producto.etiquetas.all %}
+                    <li>{{ tag.nombre }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p><em>Sin etiquetas.</em></p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="{% url 'lista_productos' %}" class="btn">⬅️ Volver a la lista</a>
+    <a href="{% url 'editar_producto' producto.id %}" class="btn btn-green">✏️ Editar</a>
+{% endblock %}
